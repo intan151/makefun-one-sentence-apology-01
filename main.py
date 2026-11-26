@@ -18,9 +18,15 @@ def main():
     text = ENTRY.strip()
     if not 1 <= len(text) <= 200:
         raise ValueError(f"entry must be 1-200 chars, got {len(text)}")
+    if text != ENTRY:
+        raise ValueError("entry must not start or end with whitespace")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
+    # Exactly one sentence: one terminal period, at the end, and no
+    # other sentence-ending punctuation hiding a second sentence.
     if text.count(".") != 1 or not text.endswith("."):
+        raise ValueError("entry must be exactly one sentence")
+    if "?" in text or "!" in text:
         raise ValueError("entry must be exactly one sentence")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
